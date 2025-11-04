@@ -1,0 +1,17 @@
+<script id="menu-item-template" type="text/x-handlebars-template">
+  <li class="menu__item" data-id="{{id}}">
+    <article class="card">
+      <img src="{{image}}" alt="{{name}}" class="card__image" />
+      <div class="card__content">
+        <h2 class="card__name">{{name}}</h2>
+        <p class="card__description">{{description}}</p>
+        <ul class="card__ingredients">
+          {{#each ingredients}}
+            <li class="card__ingredient"><span class="material-icons">restaurant_menu</span>{{this}}</li>
+          {{/each}}
+        </ul>
+        <p class="card__price"><span class="material-icons">attach_money</span>{{price}}</p>
+      </div>
+    </article>
+  </li>
+</script>

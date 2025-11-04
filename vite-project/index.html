@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./src/style.css">
+    <title>Vite App</title>
+  </head>
+  <body class="dark-theme">
+     <div class="toolbar">
+      <!-- Разметка переключателя темы -->
+      <div class="theme-switch">
+        <svg class="theme-switch__icon" role="img" aria-label="Иконка солнца">
+          <use href="./images/sprite.svg#sun"></use>
+        </svg>
+
+        <div class="theme-switch__control">
+          <input
+            class="theme-switch__toggle"
+            type="checkbox"
+            name="theme"
+            id="theme-switch-toggle"
+            aria-label="Переключить между тёмной и светлой темой"
+          />
+          <label
+            aria-hidden="true"
+            class="theme-switch__track"
+            for="theme-switch-toggle"
+          >
+          </label>
+          <div aria-hidden="true" class="theme-switch__marker"></div>
+        </div>
+
+        <svg class="theme-switch__icon" aria-label="Иконка луны">
+          <use href="./images/sprite.svg#moon"></use>
+        </svg>
+      </div>
+    </div>
+
+    <!-- В этот список рендери разметку меню -->
+    <ul class="menu js-menu">
+
+    </ul>
+    <script id="menu-item-template" type="text/x-handlebars-template">
+  <li class="menu__item">
+    <div class="card">
+      <img
+        src="{{image}}"
+        alt="{{name}}"
+        class="card__image"
+      />
+      <div class="card__content">
+        <h2 class="card__name">{{name}}</h2>
+        <p class="card__price">
+          <i class="material-icons"></i>
+          {{price}} кредитів
+        </p>
+
+        <p class="card__descr">{{description}}</p>
+
+        <ul class="tag-list">
+          {{#each ingredients}}
+            <li class="tag-list__item">{{this}}</li>
+          {{/each}}
+        </ul>
+      </div>
+
+      <button class="card__button button">
+        <i class="material-icons button__icon"></i>
+        В корзину
+      </button>
+    </div>
+  </li>
+</script>
+
+    <script type="module" src="/src/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/handlebars@latest/dist/handlebars.js"></script>
+<script>
+  // compile the template
+  var template = Handlebars.compile("Handlebars <b>{{doesWhat}}</b>");
+  // execute the compiled template and print the output to the console
+  console.log(template({ doesWhat: "rocks!" }));
+</script>
+  </body>
+</html>
